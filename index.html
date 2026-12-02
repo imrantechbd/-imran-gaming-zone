@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="Play free online browser games at Imran Gaming Zone.">
+  <title>IMRAN GAMING ZONE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo">IMRAN<span>GAMING</span></a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <nav id="navMenu">
+      <a href="#home">Home</a>
+      <a href="#games">Games</a>
+      <a href="#categories">Categories</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="tag">⚡ YOUR GAMING UNIVERSE</span>
+        <h1>PLAY MORE.<br><span>GAME HARDER.</span></h1>
+        <p>Discover amazing free online games.
+           Play instantly on your mobile or PC.</p>
+        <a href="#games" class="main-btn">EXPLORE GAMES →</a>
+      </div>
+      <div class="hero-art">
+        <div class="orb">🎮</div>
+        <span class="orbit orbit-one"></span>
+        <span class="orbit orbit-two"></span>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong>FREE</strong><small>TO PLAY</small></div>
+      <div><strong>24/7</strong><small>GAMING</small></div>
+      <div><strong>ALL</strong><small>DEVICES</small></div>
+    </section>
+
+    <section class="games-section" id="games">
+      <div class="section-heading">
+        <div>
+          <span class="tag">GAME LIBRARY</span>
+          <h2>Popular Games</h2>
+        </div>
+        <span class="online">● ONLINE</span>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="gameSearch"
+          placeholder="Search your favourite game...">
+        <span>⌕</span>
+      </div>
+
+      <div class="categories" id="categories">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="racing">Racing</button>
+        <button class="filter" data-filter="arcade">Arcade</button>
+        <button class="filter" data-filter="puzzle">Puzzle</button>
+      </div>
+
+      <div class="game-grid" id="gameGrid">
+        <article class="game-card" data-category="racing"
+          data-name="neon racing">
+          <div class="game-image racing-art">
+            <span>🏎️</span>
+            <small>RACING</small>
+          </div>
+          <div class="game-info">
+            <h3>Neon Racing</h3>
+            <p>Speed • Racing</p>
+            <button class="play-btn" data-game="racing">PLAY NOW →</button>
+          </div>
+        </article>
+
+        <article class="game-card" data-category="arcade"
+          data-name="space shooter">
+          <div class="game-image space-art">
+            <span>🚀</span>
+            <small>ARCADE</small>
+          </div>
+          <div class="game-info">
+            <h3>Space Shooter</h3>
+            <p>Action • Arcade</p>
+            <button class="play-btn" data-game="shooter">PLAY NOW →</button>
+          </div>
+        </article>
+
+        <article class="game-card" data-category="puzzle"
+          data-name="snake game">
+          <div class="game-image snake-art">
+            <span>🐍</span>
+            <small>PUZZLE</small>
+          </div>
+          <div class="game-info">
+            <h3>Snake Game</h3>
+            <p>Classic • Puzzle</p>
+            <button class="play-btn" data-game="snake">PLAY NOW →</button>
+          </div>
+        </article>
+      </div>
+
+      <p class="no-results" id="noResults" hidden>No games found.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" class="logo">IMRAN<span>GAMING</span></a>
+    <p>© 2026 Imran Gaming Zone. All rights reserved.</p>
+    <small>PLAY. COMPETE. ENJOY.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
