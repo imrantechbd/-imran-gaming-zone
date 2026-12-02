@@ -4,249 +4,332 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b14">
-<meta name="description" content="Imran Gaming Zone - Play premium free online games on mobile and PC.">
-<title>IMRAN GAMING ZONE | Play Online</title>
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="Play free online browser games at Imran Gaming Zone. Racing, Pool, Arcade, Sports and more.">
+<title>IMRAN GAMING ZONE | Play Online Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<div class="announcement">
+  <span class="live-dot"></span>
+  WELCOME TO IMRAN GAMING ZONE
+  <span class="announcement-tag">FREE PLAY</span>
+</div>
+
 <header class="navbar">
-  <a href="#home" class="logo">IMRAN<span> GAMING</span></a>
-  <button class="menu-btn" id="menuBtn">☰</button>
+  <a href="#" class="brand">
+    <span class="brand-icon">IG</span>
+    <span>IMRAN <b>GAMING</b></span>
+  </a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
   <nav id="navMenu">
     <a href="#home">Home</a>
     <a href="#games">Games</a>
-    <a href="#categories">Categories</a>
-    <a href="#popular">Popular</a>
     <a href="#pool">Pool Games</a>
+    <a href="#popular">Popular</a>
   </nav>
+
+  <a href="#games" class="nav-play">PLAY NOW ↗</a>
 </header>
 
 <main>
 
-<!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-content">
-    <span class="tag">⚡ WELCOME TO THE GAMING WORLD</span>
-    <h1>LEVEL UP.<br><span>PLAY WITHOUT LIMITS.</span></h1>
+    <div class="eyebrow">
+      <span class="live-dot"></span>
+      YOUR ULTIMATE GAMING DESTINATION
+    </div>
+
+    <h1>
+      PLAY MORE.<br>
+      <span>WIN BIG.</span><br>
+      HAVE FUN.
+    </h1>
+
     <p>
-      Discover exciting browser games, challenge your skills
-      and enjoy unlimited entertainment on your phone or PC.
+      Discover exciting browser games, challenge yourself
+      and enjoy the ultimate gaming experience.
+      No installation needed.
     </p>
-    <a href="#games" class="main-btn">EXPLORE GAMES →</a>
+
+    <div class="hero-actions">
+      <a href="#games" class="primary-btn">EXPLORE GAMES <span>→</span></a>
+      <a href="#pool" class="secondary-btn">🎱 PLAY POOL</a>
+    </div>
+
+    <div class="hero-trust">
+      <span>✓ Free to play</span>
+      <span>✓ Mobile friendly</span>
+      <span>✓ Instant access</span>
+    </div>
   </div>
+
   <div class="hero-art">
-    <div class="orb">🎮</div>
-    <span class="orbit orbit-one"></span>
-    <span class="orbit orbit-two"></span>
+    <div class="art-glow"></div>
+    <div class="art-card card-back">🎮</div>
+    <div class="art-card card-middle">🏎️</div>
+    <div class="art-card card-front">
+      <div class="art-ball">8</div>
+      <span>GAME ON</span>
+      <small>IMRAN GAMING ZONE</small>
+    </div>
+    <div class="floating-badge">LEVEL UP ⚡</div>
   </div>
 </section>
 
-<!-- STATS -->
 <section class="stats">
-  <div><strong>FREE</strong><small>GAMES</small></div>
-  <div><strong>24/7</strong><small>ENTERTAINMENT</small></div>
-  <div><strong>ALL</strong><small>DEVICES</small></div>
+  <div><strong>12+</strong><span>GAMES</span></div>
+  <div><strong>07</strong><span>CATEGORIES</span></div>
+  <div><strong>100%</strong><span>FUN</span></div>
+  <div><strong>FREE</strong><span>TO PLAY</span></div>
 </section>
 
-<!-- GAME LIBRARY -->
-<section class="games-section" id="games">
-
+<section class="section" id="popular">
   <div class="section-heading">
     <div>
-      <span class="tag">EXPLORE OUR COLLECTION</span>
-      <h2>Game Library</h2>
+      <span class="section-kicker">FEATURED COLLECTION</span>
+      <h2>HOT <span>GAMES</span></h2>
     </div>
-    <span class="online">● ONLINE</span>
+    <span class="heading-note">PICK YOUR NEXT CHALLENGE</span>
   </div>
 
-  <!-- SEARCH -->
-  <div class="search-box">
-    <input type="search" id="gameSearch"
-      placeholder="Search games...">
+  <div class="featured-grid">
+    <article class="featured-card featured-pool">
+      <div class="featured-emoji">🎱</div>
+      <div class="featured-info">
+        <span class="game-label">FEATURED GAME</span>
+        <h3>8 BALL POOL</h3>
+        <p>Take your shot. Master the table.</p>
+        <a href="games/pool8.html" class="featured-play">PLAY NOW →</a>
+      </div>
+    </article>
+
+    <article class="featured-card featured-race">
+      <div class="featured-emoji">🏎️</div>
+      <div class="featured-info">
+        <span class="game-label">COMING SOON</span>
+        <h3>NEON RACING</h3>
+        <p>Feel the speed. Own the track.</p>
+        <a href="#games" class="featured-play">EXPLORE →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="games">
+  <div class="section-heading">
+    <div>
+      <span class="section-kicker">THE GAME LIBRARY</span>
+      <h2>EXPLORE <span>GAMES</span></h2>
+    </div>
+    <span class="heading-note">FIND YOUR FAVORITE</span>
+  </div>
+
+  <div class="search-wrap">
     <span>⌕</span>
+    <input id="gameSearch" type="search" placeholder="Search games...">
+    <kbd>SEARCH</kbd>
   </div>
 
-  <!-- CATEGORIES -->
   <div class="categories" id="categories">
     <button class="filter active" data-filter="all">All Games</button>
-    <button class="filter" data-filter="racing">Racing</button>
-    <button class="filter" data-filter="arcade">Arcade</button>
-    <button class="filter" data-filter="action">Action</button>
-    <button class="filter" data-filter="puzzle">Puzzle</button>
-    <button class="filter" data-filter="sports">Sports</button>
-    <button class="filter" data-filter="pool">Pool</button>
+    <button class="filter" data-filter="pool">🎱 Pool</button>
+    <button class="filter" data-filter="racing">🏎️ Racing</button>
+    <button class="filter" data-filter="arcade">🕹️ Arcade</button>
+    <button class="filter" data-filter="sports">⚽ Sports</button>
+    <button class="filter" data-filter="action">⚔️ Action</button>
+    <button class="filter" data-filter="puzzle">🧩 Puzzle</button>
   </div>
 
-  <!-- ALL GAMES -->
   <div class="game-grid" id="gameGrid">
 
-    <article class="game-card" data-category="racing" data-name="neon racing">
-      <div class="game-image racing-art">
-        <span>🏎️</span><small>RACING</small>
+    <article class="game-card" data-name="8 ball pool" data-category="pool">
+      <div class="game-image pool-image">
+        <span class="game-emoji">🎱</span>
+        <span class="game-status ready">PLAYABLE</span>
+        <span class="game-number">01</span>
       </div>
       <div class="game-info">
-        <h3>Neon Racing</h3>
-        <p>Speed • Racing</p>
-        <button class="play-btn" data-game="racing">PLAY NOW →</button>
+        <div><span class="game-category">POOL</span><h3>8 Ball Pool</h3></div>
+        <span class="game-icon">🎯</span>
       </div>
+      <a class="play-btn" href="games/pool8.html">PLAY NOW ↗</a>
     </article>
 
-    <article class="game-card" data-category="arcade" data-name="space shooter">
-      <div class="game-image space-art">
-        <span>🚀</span><small>ARCADE</small>
+    <article class="game-card" data-name="9 ball pool" data-category="pool">
+      <div class="game-image pool-image">
+        <span class="game-emoji">🎱</span>
+        <span class="game-status soon">COMING SOON</span>
+        <span class="game-number">02</span>
       </div>
       <div class="game-info">
-        <h3>Space Shooter</h3>
-        <p>Action • Arcade</p>
-        <button class="play-btn" data-game="shooter">PLAY NOW →</button>
+        <div><span class="game-category">POOL</span><h3>9 Ball Pool</h3></div>
+        <span class="game-icon">🎯</span>
       </div>
+      <button class="play-btn coming-btn">COMING SOON</button>
     </article>
 
-    <article class="game-card" data-category="puzzle" data-name="snake game">
-      <div class="game-image snake-art">
-        <span>🐍</span><small>CLASSIC</small>
+    <article class="game-card" data-name="neon racing" data-category="racing">
+      <div class="game-image race-image">
+        <span class="game-emoji">🏎️</span>
+        <span class="game-status soon">COMING SOON</span>
+        <span class="game-number">03</span>
       </div>
       <div class="game-info">
-        <h3>Snake Game</h3>
-        <p>Classic • Puzzle</p>
-        <button class="play-btn" data-game="snake">PLAY NOW →</button>
+        <div><span class="game-category">RACING</span><h3>Neon Racing</h3></div>
+        <span class="game-icon">⚡</span>
       </div>
+      <button class="play-btn coming-btn">COMING SOON</button>
     </article>
 
-    <article class="game-card" data-category="pool" data-name="8 ball pool">
-      <div class="game-image" style="background:radial-gradient(circle,#087a50,#071c18)">
-        <span>🎱</span><small>POOL</small>
+    <article class="game-card" data-name="space shooter" data-category="arcade">
+      <div class="game-image space-image">
+        <span class="game-emoji">🚀</span>
+        <span class="game-status soon">COMING SOON</span>
+        <span class="game-number">04</span>
       </div>
       <div class="game-info">
-        <h3>8 Ball Pool</h3>
-        <p>Billiards • Sports</p>
-        <button class="play-btn" data-game="pool8">PLAY NOW →</button>
+        <div><span class="game-category">ARCADE</span><h3>Space Shooter</h3></div>
+        <span class="game-icon">🌌</span>
       </div>
+      <button class="play-btn coming-btn">COMING SOON</button>
     </article>
 
-    <article class="game-card" data-category="pool" data-name="9 ball pool">
-      <div class="game-image" style="background:radial-gradient(circle,#b47718,#211507)">
-        <span>🎱</span><small>POOL</small>
+    <article class="game-card" data-name="snake game" data-category="puzzle">
+      <div class="game-image snake-image">
+        <span class="game-emoji">🐍</span>
+        <span class="game-status soon">COMING SOON</span>
+        <span class="game-number">05</span>
       </div>
       <div class="game-info">
-        <h3>9 Ball Pool</h3>
-        <p>Billiards • Challenge</p>
-        <button class="play-btn" data-game="pool9">PLAY NOW →</button>
+        <div><span class="game-category">PUZZLE</span><h3>Snake Game</h3></div>
+        <span class="game-icon">🍎</span>
       </div>
+      <button class="play-btn coming-btn">COMING SOON</button>
     </article>
 
-    <article class="game-card" data-category="sports" data-name="football challenge">
-      <div class="game-image" style="background:radial-gradient(circle,#087e48,#071b13)">
-        <span>⚽</span><small>SPORTS</small>
+    <article class="game-card" data-name="football challenge" data-category="sports">
+      <div class="game-image football-image">
+        <span class="game-emoji">⚽</span>
+        <span class="game-status soon">COMING SOON</span>
+        <span class="game-number">06</span>
       </div>
       <div class="game-info">
-        <h3>Football Challenge</h3>
-        <p>Football • Sports</p>
-        <button class="play-btn" data-game="football">PLAY NOW →</button>
+        <div><span class="game-category">SPORTS</span><h3>Football Challenge</h3></div>
+        <span class="game-icon">🏆</span>
       </div>
+      <button class="play-btn coming-btn">COMING SOON</button>
     </article>
 
-    <article class="game-card" data-category="action" data-name="ninja adventure">
-      <div class="game-image" style="background:radial-gradient(circle,#922b65,#1d1021)">
-        <span>🥷</span><small>ACTION</small>
+    <article class="game-card" data-name="ninja adventure" data-category="action">
+      <div class="game-image ninja-image">
+        <span class="game-emoji">🥷</span>
+        <span class="game-status soon">COMING SOON</span>
+        <span class="game-number">07</span>
       </div>
       <div class="game-info">
-        <h3>Ninja Adventure</h3>
-        <p>Action • Adventure</p>
-        <button class="play-btn" data-game="ninja">PLAY NOW →</button>
+        <div><span class="game-category">ACTION</span><h3>Ninja Adventure</h3></div>
+        <span class="game-icon">⚔️</span>
       </div>
+      <button class="play-btn coming-btn">COMING SOON</button>
     </article>
 
-    <article class="game-card" data-category="puzzle" data-name="brain puzzle">
-      <div class="game-image" style="background:radial-gradient(circle,#7350a9,#17102b)">
-        <span>🧩</span><small>PUZZLE</small>
+    <article class="game-card" data-name="brain puzzle" data-category="puzzle">
+      <div class="game-image brain-image">
+        <span class="game-emoji">🧠</span>
+        <span class="game-status soon">COMING SOON</span>
+        <span class="game-number">08</span>
       </div>
       <div class="game-info">
-        <h3>Brain Puzzle</h3>
-        <p>Brain • Logic</p>
-        <button class="play-btn" data-game="brain">PLAY NOW →</button>
+        <div><span class="game-category">PUZZLE</span><h3>Brain Puzzle</h3></div>
+        <span class="game-icon">💡</span>
       </div>
+      <button class="play-btn coming-btn">COMING SOON</button>
     </article>
 
-    <article class="game-card" data-category="racing" data-name="bike racing">
-      <div class="game-image" style="background:radial-gradient(circle,#a34324,#21100c)">
-        <span>🏍️</span><small>RACING</small>
+    <article class="game-card" data-name="bike racing" data-category="racing">
+      <div class="game-image bike-image">
+        <span class="game-emoji">🏍️</span>
+        <span class="game-status soon">COMING SOON</span>
+        <span class="game-number">09</span>
       </div>
       <div class="game-info">
-        <h3>Bike Racing</h3>
-        <p>Bike • Speed</p>
-        <button class="play-btn" data-game="bike">PLAY NOW →</button>
+        <div><span class="game-category">RACING</span><h3>Bike Racing</h3></div>
+        <span class="game-icon">🔥</span>
       </div>
+      <button class="play-btn coming-btn">COMING SOON</button>
     </article>
 
-    <article class="game-card" data-category="arcade" data-name="brick breaker">
-      <div class="game-image" style="background:radial-gradient(circle,#245aaf,#0b1428)">
-        <span>🧱</span><small>ARCADE</small>
+    <article class="game-card" data-name="brick breaker" data-category="arcade">
+      <div class="game-image brick-image">
+        <span class="game-emoji">🧱</span>
+        <span class="game-status soon">COMING SOON</span>
+        <span class="game-number">10</span>
       </div>
       <div class="game-info">
-        <h3>Brick Breaker</h3>
-        <p>Arcade • Classic</p>
-        <button class="play-btn" data-game="brick">PLAY NOW →</button>
+        <div><span class="game-category">ARCADE</span><h3>Brick Breaker</h3></div>
+        <span class="game-icon">💥</span>
       </div>
+      <button class="play-btn coming-btn">COMING SOON</button>
     </article>
 
-    <article class="game-card" data-category="sports" data-name="basketball stars">
-      <div class="game-image" style="background:radial-gradient(circle,#a85a1c,#21150d)">
-        <span>🏀</span><small>SPORTS</small>
+    <article class="game-card" data-name="basketball stars" data-category="sports">
+      <div class="game-image basketball-image">
+        <span class="game-emoji">🏀</span>
+        <span class="game-status soon">COMING SOON</span>
+        <span class="game-number">11</span>
       </div>
       <div class="game-info">
-        <h3>Basketball Stars</h3>
-        <p>Basketball • Sports</p>
-        <button class="play-btn" data-game="basketball">PLAY NOW →</button>
+        <div><span class="game-category">SPORTS</span><h3>Basketball Stars</h3></div>
+        <span class="game-icon">🏆</span>
       </div>
+      <button class="play-btn coming-btn">COMING SOON</button>
     </article>
 
-    <article class="game-card" data-category="action" data-name="zombie survival">
-      <div class="game-image" style="background:radial-gradient(circle,#59612b,#13180e)">
-        <span>🧟</span><small>SURVIVAL</small>
+    <article class="game-card" data-name="zombie survival" data-category="action">
+      <div class="game-image zombie-image">
+        <span class="game-emoji">🧟</span>
+        <span class="game-status soon">COMING SOON</span>
+        <span class="game-number">12</span>
       </div>
       <div class="game-info">
-        <h3>Zombie Survival</h3>
-        <p>Action • Survival</p>
-        <button class="play-btn" data-game="zombie">PLAY NOW →</button>
+        <div><span class="game-category">ACTION</span><h3>Zombie Survival</h3></div>
+        <span class="game-icon">☠️</span>
       </div>
+      <button class="play-btn coming-btn">COMING SOON</button>
     </article>
 
   </div>
 
-  <p class="no-results" id="noResults" hidden>
-    No games found. Try another search.
-  </p>
-
-</section>
-
-<!-- POOL FEATURE -->
-<section class="games-section" id="pool">
-  <div class="section-heading">
-    <div>
-      <span class="tag">BILLIARDS COLLECTION</span>
-      <h2>🎱 Pool Games</h2>
-    </div>
+  <div class="no-results" id="noResults" hidden>
+    <span>🔍</span>
+    <h3>No games found</h3>
+    <p>Try another search or category.</p>
   </div>
-  <p style="color:#94a3b8;line-height:1.8;margin-bottom:20px">
-    Enjoy classic pool experiences with 8 Ball and 9 Ball
-    challenges. Play solo or challenge friends when multiplayer
-    features become available.
-  </p>
-  <a href="#games" class="main-btn">EXPLORE POOL GAMES →</a>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <a href="#home" class="logo">IMRAN<span> GAMING</span></a>
-  <p>Your Ultimate Online Gaming Destination.</p>
-  <small>PLAY. COMPETE. ENJOY.</small>
-  <p>© 2026 Imran Gaming Zone. All rights reserved.</p>
-</footer>
+<section class="join-banner">
+  <div>
+    <span class="section-kicker">THE FUN NEVER STOPS</span>
+    <h2>READY TO <span>PLAY?</span></h2>
+    <p>Your next favorite game is waiting for you.</p>
+  </div>
+  <a href="#games" class="primary-btn">START PLAYING →</a>
+</section>
 
 </main>
+
+<footer class="footer">
+  <a href="#" class="brand"><span class="brand-icon">IG</span> IMRAN <b>GAMING ZONE</b></a>
+  <p>Play. Explore. Enjoy.</p>
+  <small>© 2026 IMRAN GAMING ZONE. Built for gamers.</small>
+</footer>
 
 <script src="script.js"></script>
 </body>
