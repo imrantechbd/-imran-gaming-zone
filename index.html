@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>IMRAN GAMING ZONE | Play Beyond Limits</title>
+
+  <meta name="description" content="Welcome to IMRAN GAMING ZONE. Explore exciting browser games, discover new adventures and enjoy a modern gaming experience.">
+
+  <meta name="theme-color" content="#080914">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:title" content="IMRAN GAMING ZONE">
+  <meta property="og:description" content="Play Beyond Limits. Discover your next gaming adventure.">
+  <meta property="og:type" content="website">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Background Effects -->
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="grid-background"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="navbar container">
+
+      <a href="#home" class="brand" aria-label="IMRAN GAMING ZONE home">
+        <span class="brand-icon">IG</span>
+        <span class="brand-text">
+          <strong>IMRAN</strong>
+          <small>GAMING ZONE</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#games" class="nav-link">Games</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <a href="#games" class="nav-cta">
+        Explore Games <span>↗</span>
+      </a>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section class="hero container" id="home">
+
+      <div class="hero-content">
+
+        <div class="hero-badge">
+          <span class="live-dot"></span>
+          YOUR NEXT ADVENTURE STARTS HERE
+        </div>
+
+        <h1>
+          PLAY BEYOND
+          <span class="gradient-text">LIMITS.</span>
+        </h1>
+
+        <p class="hero-description">
+          Enter a world of endless entertainment.
+          Discover exciting games, challenge yourself
+          and experience gaming in a whole new way.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#games" class="btn btn-primary">
+            Explore Games <span>→</span>
+          </a>
+
+          <a href="#about" class="btn btn-secondary">
+            Discover More
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item">
+            <span class="trust-symbol">✦</span>
+            <span>Unique Experiences</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-symbol">◈</span>
+            <span>Gaming Community</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero-visual">
+
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+
+        <div class="hero-core">
+          <div class="core-inner">
+            <span class="core-symbol">IG</span>
+            <span class="core-caption">GAME ON</span>
+          </div>
+        </div>
+
+        <div class="floating-card floating-card-top">
+          <span class="float-icon">⚡</span>
+          <div>
+            <strong>LEVEL UP</strong>
+            <small>Discover your potential</small>
+          </div>
+        </div>
+
+        <div class="floating-card floating-card-bottom">
+          <span class="float-icon">🎮</span>
+          <div>
+            <strong>GAME ZONE</strong>
+            <small>Your world. Your rules.</small>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Highlights -->
+    <section class="highlights container">
+      <div class="highlight-box">
+        <span class="highlight-icon">◈</span>
+        <div>
+          <strong>Explore</strong>
+          <small>Discover new games</small>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <span class="highlight-icon">⚡</span>
+        <div>
+          <strong>Experience</strong>
+          <small>Enjoy every moment</small>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <span class="highlight-icon">✦</span>
+        <div>
+          <strong>Enjoy</strong>
+          <small>Play at your pace</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games Section -->
+    <section class="games-section section-padding" id="games">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-label">THE COLLECTION</span>
+            <h2>Explore <span class="gradient-text">Games.</span></h2>
+            <p>Find your next favorite gaming experience.</p>
+          </div>
+
+          <span class="game-count" id="gameCount">03 GAMES</span>
+        </div>
+
+        <!-- Search -->
+        <div class="game-toolbar">
+
+          <div class="search-box">
+            <span>⌕</span>
+            <input
+              type="search"
+              id="gameSearch"
+              placeholder="Search your favorite games..."
+              aria-label="Search games">
+          </div>
+
+          <div class="category-filters" id="gameFilters">
+            <button class="filter-btn active" data-filter="all">All Games</button>
+            <button class="filter-btn" data-filter="action">Action</button>
+            <button class="filter-btn" data-filter="arcade">Arcade</button>
+            <button class="filter-btn" data-filter="puzzle">Puzzle</button>
+          </div>
+
+        </div>
+
+        <!-- Dynamic Game Cards -->
+        <div class="games-grid" id="gamesGrid">
+
+          <!-- Game cards are generated by script.js -->
+
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <span>⌕</span>
+          <h3>No games found</h3>
+          <p>Try another game name or category.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="featured-section container">
+
+      <div class="featured-card">
+        <div class="featured-content">
+          <span class="section-label">THE GAMING EXPERIENCE</span>
+          <h2>Ready to enter<br>the <span class="gradient-text">next level?</span></h2>
+          <p>
+            A place to discover, explore and enjoy
+            gaming experiences built for everyone.
+          </p>
+          <a href="#games" class="btn btn-primary">
+            Start Exploring →
+          </a>
+        </div>
+
+        <div class="featured-decoration">
+          <div class="featured-ring ring-a"></div>
+          <div class="featured-ring ring-b"></div>
+          <div class="featured-logo">IG</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section section-padding" id="categories">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-label">FIND YOUR STYLE</span>
+            <h2>Game <span class="gradient-text">Categories.</span></h2>
+            <p>Choose the kind of adventure you love.</p>
+          </div>
+        </div>
+
+        <div class="categories-grid">
+
+          <a href="#games" class="category-card" data-category="action">
+            <span class="category-icon">⚔</span>
+            <h3>Action</h3>
+            <span>Fast-paced adventures ↗</span>
+          </a>
+
+          <a href="#games" class="category-card" data-category="arcade">
+            <span class="category-icon">👾</span>
+            <h3>Arcade</h3>
+            <span>Classic fun and challenges ↗</span>
+          </a>
+
+          <a href="#games" class="category-card" data-category="puzzle">
+            <span class="category-icon">◈</span>
+            <h3>Puzzle</h3>
+            <span>Test your mind ↗</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-section section-padding" id="about">
+      <div class="container about-content">
+
+        <div class="about-visual">
+          <div class="about-monogram">IG<span>.</span></div>
+          <span class="about-caption">PLAY BEYOND LIMITS</span>
+        </div>
+
+        <div class="about-text">
+          <span class="section-label">ABOUT OUR ZONE</span>
+          <h2>More than just<br><span class="gradient-text">a gaming website.</span></h2>
+
+          <p>
+            IMRAN GAMING ZONE is an independent gaming
+            platform created to bring exciting digital
+            entertainment and gaming experiences together.
+          </p>
+
+          <p>
+            Our goal is to build a growing collection of
+            games with a clean interface, easy navigation
+            and an enjoyable experience across devices.
+          </p>
+
+          <a href="#contact" class="text-link">
+            Get in touch <span>↗</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section section-padding" id="contact">
+      <div class="container contact-card">
+        <span class="section-label">LET'S CONNECT</span>
+        <h2>Have an idea or <span class="gradient-text">question?</span></h2>
+        <p>
+          Want to share feedback or suggest a game?
+          We'd love to hear from you.
+        </p>
+        <a href="mailto:YOUR_EMAIL@example.com" class="btn btn-primary">
+          Contact Us ↗
+        </a>
+        <small class="contact-note">
+          Replace the email address with your own before publishing.
+        </small>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+
+    <div class="container footer-main">
+
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-icon">IG</span>
+          <span class="brand-text">
+            <strong>IMRAN</strong>
+            <small>GAMING ZONE</small>
+          </span>
+        </a>
+
+        <p>Play Beyond Limits. Explore Beyond Imagination.</p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Explore</h3>
+        <a href="#home">Home</a>
+        <a href="#games">Games</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>Information</h3>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="currentYear"></span> IMRAN GAMING ZONE. All rights reserved.</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+
+  </footer>
+
+</body>
+</html>
