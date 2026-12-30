@@ -9,11 +9,363 @@
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* WATER MAZE FULLSCREEN GAME MODE */
+    .wm-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      overflow-y: auto;
+      background:
+        radial-gradient(ellipse at 50% 35%, #103d5c 0%, transparent 55%),
+        linear-gradient(145deg, #061426, #02050d 75%);
+      color: #fff;
+      font-family: Inter, sans-serif;
+    }
+
+    .wm-overlay.active {
+      display: block;
+    }
+
+    body.wm-playing {
+      overflow: hidden;
+    }
+
+    .wm-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 17px 22px;
+      border-bottom: 1px solid #17405b;
+      background: #06111deF;
+    }
+
+    .wm-brand {
+      font-family: Orbitron, sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #55eaff;
+    }
+
+    .wm-exit {
+      padding: 10px 15px;
+      border: 1px solid #28617b;
+      border-radius: 5px;
+      background: #0b2639;
+      color: #b9edff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wm-heading {
+      text-align: center;
+      padding: 28px 12px 12px;
+    }
+
+    .wm-heading small {
+      color: #4bdfff;
+      letter-spacing: 4px;
+      font-weight: 800;
+    }
+
+    .wm-heading h2 {
+      margin: 10px 0;
+      font-family: Orbitron, sans-serif;
+      font-size: clamp(30px, 7vw, 58px);
+      letter-spacing: 3px;
+      text-shadow: 0 0 25px #00bfff77;
+    }
+
+    .wm-heading p {
+      color: #9ab5c6;
+      font-size: 13px;
+    }
+
+    .wm-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: min(680px, 94%);
+      margin: 20px auto;
+    }
+
+    .wm-stat {
+      padding: 13px 5px;
+      text-align: center;
+      border: 1px solid #174765;
+      border-radius: 8px;
+      background: #0a2033;
+    }
+
+    .wm-stat small {
+      display: block;
+      margin-bottom: 7px;
+      color: #85aabd;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .wm-stat strong {
+      color: #53eaff;
+      font-family: Orbitron, sans-serif;
+      font-size: 19px;
+    }
+
+    .wm-game-panel {
+      width: min(680px, 94%);
+      margin: 0 auto 25px;
+      padding: 14px;
+      border: 1px solid #17618b;
+      border-radius: 12px;
+      background: #071a2b;
+      box-shadow: 0 0 45px #007dbb22;
+    }
+
+    .wm-panel-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 13px;
+      color: #8ab5cb;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    #mazeBoard {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      width: min(100%, 500px);
+      aspect-ratio: 1;
+      margin: auto;
+      overflow: hidden;
+      border: 2px solid #1b6489;
+      background: #020c19;
+      box-shadow: 0 0 30px #00bfff22;
+    }
+
+    #mazeBoard .cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      border: 1px solid #102b40;
+      font-size: clamp(11px, 3vw, 22px);
+    }
+
+    #mazeBoard .wall {
+      background: linear-gradient(135deg, #125178, #08223c);
+      box-shadow: inset 0 0 8px #38caff33;
+    }
+
+    #mazeBoard .path {
+      background: radial-gradient(circle, #10304b, #06182b);
+    }
+
+    #mazeBoard .player {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 65%;
+      height: 65%;
+      border-radius: 50%;
+      background: #00bce8;
+      color: #001523;
+      box-shadow: 0 0 18px #00eaff;
+      font-weight: 900;
+    }
+
+    #mazeBoard .exit {
+      color: #65ffb2;
+      font-size: 23px;
+      text-shadow: 0 0 15px #00ff91;
+    }
+
+    .wm-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 58px);
+      justify-content: center;
+      gap: 7px;
+      margin: 20px auto 12px;
+    }
+
+    .wm-controls button {
+      height: 52px;
+      border: 1px solid #1a7195;
+      border-radius: 8px;
+      background: #0b2c45;
+      color: #5ceaff;
+      font-size: 21px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .wm-controls button:active {
+      background: #087ba2;
+    }
+
+    .wm-empty {
+      visibility: hidden;
+    }
+
+    #mazeMessage {
+      margin: 14px 0;
+      text-align: center;
+      color: #9bb9ca;
+      font-size: 12px;
+    }
+
+    .wm-restart {
+      display: block;
+      margin: 0 auto;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 5px;
+      background: #15c9e8;
+      color: #00131d;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .wm-help {
+      margin: 15px 0 25px;
+      color: #7899ad;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    .wm-loading {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background: radial-gradient(ellipse at center, #0c3c60, #020713 75%);
+    }
+
+    .wm-loading.active {
+      display: flex;
+    }
+
+    .wm-loading h3 {
+      margin: 20px 0 10px;
+      color: #5ceaff;
+      font-family: Orbitron, sans-serif;
+      font-size: clamp(30px, 8vw, 55px);
+      letter-spacing: 3px;
+    }
+
+    .wm-loading p {
+      color: #9bb8c9;
+      font-size: 12px;
+    }
+
+    .wm-progress {
+      width: min(300px, 75vw);
+      height: 7px;
+      margin: 25px auto 12px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #153047;
+    }
+
+    .wm-progress-bar {
+      width: 0;
+      height: 100%;
+      background: #42eaff;
+      box-shadow: 0 0 15px #00dfff;
+    }
+
+    .wm-load-percent {
+      color: #5ceaff !important;
+      letter-spacing: 3px;
+    }
+
+    .wm-start-screen,
+    .wm-win-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background: #020a14ee;
+    }
+
+    .wm-start-screen.active,
+    .wm-win-screen.active {
+      display: flex;
+    }
+
+    .wm-start-screen h3,
+    .wm-win-screen h3 {
+      color: #5ceaff;
+      font-family: Orbitron, sans-serif;
+      font-size: clamp(30px, 8vw, 48px);
+      margin: 15px 0;
+    }
+
+    .wm-start-screen p,
+    .wm-win-screen p {
+      max-width: 330px;
+      margin: 0 auto 22px;
+      color: #a3bdcc;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    .wm-start-screen button,
+    .wm-win-screen button {
+      padding: 14px 28px;
+      border: 0;
+      border-radius: 5px;
+      background: #20d7f3;
+      color: #00131d;
+      font-weight: 900;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 500px) {
+      .wm-topbar {
+        padding: 13px;
+      }
+
+      .wm-brand {
+        font-size: 10px;
+      }
+
+      .wm-game-panel {
+        padding: 8px;
+      }
+
+      .wm-stats {
+        gap: 6px;
+      }
+
+      .wm-stat strong {
+        font-size: 16px;
+      }
+
+      .wm-stat small {
+        font-size: 8px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header class="navbar">
-  <a class="logo" href="#">
+  <a class="logo" href="#home">
     <span class="logo-icon">IG</span>
     <span>IMRAN <b>GAMING</b></span>
   </a>
@@ -85,7 +437,7 @@
           Find the path. Solve the maze. Reach the exit.
           Test your mind in this exciting maze adventure.
         </p>
-        <a href="#watermaze" class="primary-btn">PLAY WATER MAZE ↗</a>
+        <a href="#watermaze" class="primary-btn" data-launch-watermaze>PLAY WATER MAZE ↗</a>
       </div>
     </div>
   </section>
@@ -103,44 +455,93 @@
       <!-- Games are added by script.js -->
     </div>
   </section>
-
-  <section class="play-section" id="watermaze">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">NOW PLAYING</p>
-        <h2>WATER <span>MAZE</span></h2>
-      </div>
-      <span class="section-number">PUZZLE CHALLENGE</span>
-    </div>
-
-    <div class="game-screen">
-      <div class="game-screen-top">
-        <div>
-          <span class="live-dot"></span> GAME READY
-        </div>
-        <span>IMRAN GAMING ZONE</span>
-      </div>
-      <div class="maze-area">
-        <h3>WATER MAZE</h3>
-        <p>Find the exit and complete the challenge.</p>
-        <div id="mazeBoard" class="maze-board"></div>
-        <div class="maze-controls">
-          <button id="upBtn" aria-label="Move up">↑</button>
-          <div>
-            <button id="leftBtn" aria-label="Move left">←</button>
-            <button id="downBtn" aria-label="Move down">↓</button>
-            <button id="rightBtn" aria-label="Move right">→</button>
-          </div>
-        </div>
-        <p id="mazeMessage">Use arrow keys or buttons to move.</p>
-        <button id="restartMaze" class="primary-btn">RESTART GAME ↻</button>
-      </div>
-    </div>
-  </section>
 </main>
 
+<!-- WATER MAZE GAME: INSIDE IMRAN GAMING ZONE -->
+<section class="wm-overlay" id="watermaze" aria-label="Water Maze Game">
+
+  <div class="wm-topbar">
+    <div class="wm-brand">IMRAN GAMING ZONE</div>
+    <button class="wm-exit" id="exitWaterMaze">✕ EXIT GAME</button>
+  </div>
+
+  <div class="wm-heading">
+    <small>UNDERWATER ADVENTURE</small>
+    <h2>WATER MAZE</h2>
+    <p>Escape the maze. Find the exit. Complete your mission.</p>
+  </div>
+
+  <div class="wm-stats">
+    <div class="wm-stat">
+      <small>SCORE</small>
+      <strong id="mazeScore">0</strong>
+    </div>
+    <div class="wm-stat">
+      <small>TIME</small>
+      <strong id="mazeTimer">00:00</strong>
+    </div>
+    <div class="wm-stat">
+      <small>LEVEL</small>
+      <strong>01</strong>
+    </div>
+  </div>
+
+  <div class="wm-game-panel">
+    <div class="wm-panel-label">
+      <span>MISSION: FIND THE EXIT</span>
+      <span>STATUS: ACTIVE</span>
+    </div>
+
+    <div id="mazeBoard" class="maze-board"></div>
+
+    <div class="wm-controls">
+      <button class="wm-empty" tabindex="-1"> </button>
+      <button id="upBtn" aria-label="Move up">↑</button>
+      <button class="wm-empty" tabindex="-1"> </button>
+      <button id="leftBtn" aria-label="Move left">←</button>
+      <button id="downBtn" aria-label="Move down">↓</button>
+      <button id="rightBtn" aria-label="Move right">→</button>
+    </div>
+
+    <p id="mazeMessage">Use arrow keys or buttons to move.</p>
+    <button id="restartMaze" class="wm-restart">RESTART GAME ↻</button>
+  </div>
+
+  <p class="wm-help">PC: WASD / Arrow Keys · Mobile: Touch Controls</p>
+
+  <div class="wm-loading active" id="wmLoading">
+    <div>
+      <div class="wm-brand">IMRAN GAMING ZONE</div>
+      <h3>WATER<br>MAZE</h3>
+      <p>PREPARING YOUR UNDERWATER ADVENTURE</p>
+      <div class="wm-progress">
+        <div class="wm-progress-bar" id="wmProgressBar"></div>
+      </div>
+      <p class="wm-load-percent" id="wmLoadPercent">LOADING 0%</p>
+    </div>
+  </div>
+
+  <div class="wm-start-screen" id="wmStartScreen">
+    <div>
+      <div class="wm-brand">IMRAN GAMING ZONE</div>
+      <h3>READY TO PLAY?</h3>
+      <p>Find your way through the underwater maze. Reach the glowing exit to complete your mission.</p>
+      <button id="wmStartButton">START GAME</button>
+    </div>
+  </div>
+
+  <div class="wm-win-screen" id="wmWinScreen">
+    <div>
+      <h3>MISSION<br>COMPLETE!</h3>
+      <p id="wmWinMessage">You escaped the maze!</p>
+      <button id="wmPlayAgain">PLAY AGAIN</button>
+    </div>
+  </div>
+
+</section>
+
 <footer>
-  <a class="logo" href="#"><span class="logo-icon">IG</span> IMRAN GAMING ZONE</a>
+  <a class="logo" href="#home"><span class="logo-icon">IG</span> IMRAN GAMING ZONE</a>
   <p>PLAY WITHOUT LIMITS. EXPERIENCE THE EXTRAORDINARY.</p>
   <small>© 2026 IMRAN GAMING ZONE. ALL RIGHTS RESERVED.</small>
 </footer>
