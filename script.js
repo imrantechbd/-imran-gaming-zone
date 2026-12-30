@@ -1,346 +1,137 @@
-"use strict";
-
-/* =====================================
-   IMRAN GAMING ZONE
-   Main Website Interaction
-===================================== */
-
-// Original sample game data.
-// Add your own authorized games here.
 
 const games = [
   {
-    id: "neon-rush",
-    name: "Neon Rush",
-    category: "action",
-    description: "A futuristic adventure packed with speed and excitement.",
-    symbol: "⚡",
-    art: "art-one",
-    status: "Coming Soon",
-    badge: "FEATURED",
-    gameUrl: ""
+    name: "WATER MAZE",
+    category: "PUZZLE",
+    description: "Find your way through the maze and reach the exit.",
+    color: "blue",
+    link: "#watermaze"
   },
   {
-    id: "pixel-world",
-    name: "Pixel World",
-    category: "arcade",
-    description: "Explore a colorful world of classic arcade fun.",
-    symbol: "👾",
-    art: "art-two",
-    status: "Coming Soon",
-    badge: "ARCADE",
-    gameUrl: ""
+    name: "COMING SOON",
+    category: "ARCADE",
+    description: "A new adventure is coming to the gaming zone.",
+    color: "pink",
+    link: "#games"
   },
   {
-    id: "mind-maze",
-    name: "Mind Maze",
-    category: "puzzle",
-    description: "Challenge your brain with creative puzzle adventures.",
-    symbol: "◈",
-    art: "art-three",
-    status: "Coming Soon",
-    badge: "PUZZLE",
-    gameUrl: ""
+    name: "COMING SOON",
+    category: "ADVENTURE",
+    description: "More exciting gaming experiences are on the way.",
+    color: "",
+    link: "#games"
   }
 ];
 
-const gamesGrid = document.getElementById("gamesGrid");
-const gameSearch = document.getElementById("gameSearch");
-const gameFilters = document.getElementById("gameFilters");
-const gameCount = document.getElementById("gameCount");
-const emptyState = document.getElementById("emptyState");
-
-let activeCategory = "all";
-
-/* =====================================
-   RENDER GAMES
-===================================== */
-
-function renderGames() {
-
-  if (!gamesGrid) return;
-
-  const searchTerm = gameSearch.value
-    .trim()
-    .toLowerCase();
-
-  const filteredGames = games.filter(game => {
-
-    const matchesCategory =
-      activeCategory === "all" ||
-      game.category === activeCategory;
-
-    const matchesSearch =
-      game.name.toLowerCase().includes(searchTerm) ||
-      game.category.toLowerCase().includes(searchTerm) ||
-      game.description.toLowerCase().includes(searchTerm);
-
-    return matchesCategory && matchesSearch;
-  });
-
-  gamesGrid.innerHTML = filteredGames.map(game => {
-
-    const safeId = escapeHTML(game.id);
-    const safeName = escapeHTML(game.name);
-    const safeCategory = escapeHTML(game.category);
-    const safeDescription = escapeHTML(game.description);
-    const safeSymbol = escapeHTML(game.symbol);
-    const safeArt = escapeHTML(game.art);
-    const safeBadge = escapeHTML(game.badge);
-    const safeStatus = escapeHTML(game.status);
-
-    return `
-      <article class="game-card">
-
-        <div class="game-art ${safeArt}">
-
-          <span class="game-tag">
-            ${safeBadge}
-          </span>
-
-          <span class="art-symbol" aria-hidden="true">
-            ${safeSymbol}
-          </span>
-
-        </div>
-
-        <div class="game-info">
-
-          <span class="game-category">
-            ${safeCategory}
-          </span>
-
-          <h3>${safeName}</h3>
-
-          <p>${safeDescription}</p>
-
-          <div class="game-footer">
-
-            <span class="game-status">
-              ${safeStatus}
-            </span>
-
-            <button
-              class="play-btn"
-              type="button"
-              data-game-id="${safeId}"
-            >
-              View Game →
-            </button>
-
-          </div>
-
-        </div>
-
-      </article>
-    `;
-  }).join("");
-
-  gameCount.textContent =
-    String(filteredGames.length).padStart(2, "0") +
-    " GAMES";
-
-  emptyState.hidden = filteredGames.length !== 0;
-}
-
-/* =====================================
-   BASIC HTML ESCAPING
-===================================== */
-
-function escapeHTML(value) {
-
-  return String(value).replace(/[&<>"']/g, character => {
-
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    };
-
-    return entities[character];
-  });
-}
-
-/* =====================================
-   SEARCH GAMES
-===================================== */
-
-if (gameSearch) {
-  gameSearch.addEventListener("input", renderGames);
-}
-
-/* =====================================
-   CATEGORY FILTER
-===================================== */
-
-if (gameFilters) {
-
-  gameFilters.addEventListener("click", event => {
-
-    const button = event.target.closest("[data-filter]");
-
-    if (!button) return;
-
-    activeCategory = button.dataset.filter;
-
-    gameFilters
-      .querySelectorAll(".filter-btn")
-      .forEach(filter => {
-        filter.classList.remove("active");
-      });
-
-    button.classList.add("active");
-
-    renderGames();
-  });
-}
-
-/* =====================================
-   GAME BUTTON ACTION
-===================================== */
-
-if (gamesGrid) {
-
-  gamesGrid.addEventListener("click", event => {
-
-    const button = event.target.closest("[data-game-id]");
-
-    if (!button) return;
-
-    const selectedGame = games.find(
-      game => game.id === button.dataset.gameId
-    );
-
-    if (!selectedGame) return;
-
-    if (!selectedGame.gameUrl) {
-      alert(
-        selectedGame.name +
-        " is coming soon. Please check back later!"
-      );
-      return;
-    }
-
-    // Only open a configured HTTPS game address.
-    try {
-      const destination = new URL(selectedGame.gameUrl);
-
-      if (destination.protocol !== "https:") {
-        alert("Only secure HTTPS game links are allowed.");
-        return;
-      }
-
-      window.open(
-        destination.href,
-        "_blank",
-        "noopener,noreferrer"
-      );
-
-    } catch {
-      alert("This game link is not available yet.");
-    }
-  });
-}
-
-/* =====================================
-   MOBILE NAVIGATION
-===================================== */
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-if (menuToggle && navLinks) {
-
-  menuToggle.addEventListener("click", () => {
-
-    const isOpen = navLinks.classList.toggle("open");
-
-    menuToggle.setAttribute(
-      "aria-expanded",
-      String(isOpen)
-    );
-
-    menuToggle.setAttribute(
-      "aria-label",
-      isOpen ? "Close navigation" : "Open navigation"
-    );
-  });
-
-  navLinks.querySelectorAll("a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-      navLinks.classList.remove("open");
-
-      menuToggle.setAttribute(
-        "aria-expanded",
-        "false"
-      );
-
-      menuToggle.setAttribute(
-        "aria-label",
-        "Open navigation"
-      );
-    });
-  });
-
-  document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape") {
-
-      navLinks.classList.remove("open");
-
-      menuToggle.setAttribute(
-        "aria-expanded",
-        "false"
-      );
-    }
-  });
-}
-
-/* =====================================
-   CATEGORY SHORTCUTS
-===================================== */
-
-document.querySelectorAll("[data-category]").forEach(card => {
-
-  card.addEventListener("click", () => {
-
-    const category = card.dataset.category;
-
-    activeCategory = category;
-
-    if (gameFilters) {
-
-      gameFilters
-        .querySelectorAll(".filter-btn")
-        .forEach(button => {
-
-          button.classList.toggle(
-            "active",
-            button.dataset.filter === category
-          );
-        });
-    }
-
-    renderGames();
-  });
+const gameGrid = document.getElementById("gameGrid");
+
+games.forEach(game => {
+  const card = document.createElement("article");
+  card.className = "game-card";
+  card.innerHTML = `
+    <div class="game-cover ${game.color}">${game.name}</div>
+    <div class="game-details">
+      <small>${game.category}</small>
+      <h3>${game.name}</h3>
+      <p>${game.description}</p>
+      <a class="game-play" href="${game.link}">EXPLORE GAME ↗</a>
+    </div>
+  `;
+  gameGrid.appendChild(card);
 });
 
-/* =====================================
-   FOOTER CURRENT YEAR
-===================================== */
+// WATER MAZE GAME
+const mazeLayout = [
+  "#########",
+  "#P#.....#",
+  "#.#.###.#",
+  "#...#...#",
+  "###.#.#.#",
+  "#...#.#.#",
+  "#.###.#.#",
+  "#......E#",
+  "#########"
+];
 
-const yearElement = document.getElementById("currentYear");
+let player = { x: 1, y: 1 };
+let maze = mazeLayout.map(row => row.split(""));
+let finished = false;
 
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
+const board = document.getElementById("mazeBoard");
+const message = document.getElementById("mazeMessage");
+
+function drawMaze() {
+  board.innerHTML = "";
+
+  maze.forEach((row, y) => {
+    row.forEach((cell, x) => {
+      const tile = document.createElement("div");
+      tile.className = "maze-cell";
+
+      if (cell === "#") tile.classList.add("wall");
+      if (cell === "E") tile.classList.add("exit");
+
+      if (player.x === x && player.y === y) {
+        tile.classList.add("player");
+        tile.textContent = "●";
+      }
+
+      board.appendChild(tile);
+    });
+  });
 }
 
-/* =====================================
-   INITIALIZE WEBSITE
-===================================== */
+function movePlayer(dx, dy) {
+  if (finished) return;
 
-renderGames();
+  const nx = player.x + dx;
+  const ny = player.y + dy;
+
+  if (!maze[ny] || !maze[ny][nx]) return;
+  if (maze[ny][nx] === "#") return;
+
+  player.x = nx;
+  player.y = ny;
+
+  if (maze[ny][nx] === "E") {
+    finished = true;
+    message.textContent = "🎉 CONGRATULATIONS! YOU ESCAPED THE MAZE!";
+  } else {
+    message.textContent = "Keep going! Find the green exit.";
+  }
+
+  drawMaze();
+}
+
+document.addEventListener("keydown", event => {
+  const keys = {
+    ArrowUp: [0, -1],
+    ArrowDown: [0, 1],
+    ArrowLeft: [-1, 0],
+    ArrowRight: [1, 0],
+    w: [0, -1],
+    s: [0, 1],
+    a: [-1, 0],
+    d: [1, 0]
+  };
+
+  const direction = keys[event.key];
+  if (direction) {
+    event.preventDefault();
+    movePlayer(direction[0], direction[1]);
+  }
+});
+
+document.getElementById("upBtn").addEventListener("click", () => movePlayer(0, -1));
+document.getElementById("downBtn").addEventListener("click", () => movePlayer(0, 1));
+document.getElementById("leftBtn").addEventListener("click", () => movePlayer(-1, 0));
+document.getElementById("rightBtn").addEventListener("click", () => movePlayer(1, 0));
+
+document.getElementById("restartMaze").addEventListener("click", () => {
+  player = { x: 1, y: 1 };
+  finished = false;
+  message.textContent = "Use arrow keys or buttons to move.";
+  drawMaze();
+});
+
+drawMaze();
